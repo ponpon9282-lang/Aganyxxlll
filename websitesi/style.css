@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    text-align: center;
+}
+
+.scene {
+    transform-style: preserve-3d;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    transform-style: preserve-3d;
+}
+
+/* 3D BUTON STİLİ */
+.click-btn-3d {
+    position: relative;
+    background: linear-gradient(145deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 25px 60px;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 10px 0 #c23616,
+        0 15px 20px rgba(0,0,0,0.3),
+        inset 0 -5px 10px rgba(0,0,0,0.2);
+}
+
+.click-btn-3d:hover {
+    transform: translateY(-2px) rotateX(5deg);
+    box-shadow: 
+        0 12px 0 #c23616,
+        0 20px 25px rgba(0,0,0,0.4),
+        inset 0 -5px 10px rgba(0,0,0,0.2);
+}
+
+.click-btn-3d:active {
+    transform: translateY(8px) rotateX(-2deg);
+    box-shadow: 
+        0 2px 0 #c23616,
+        0 5px 10px rgba(0,0,0,0.2),
+        inset 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-text {
+    display: block;
+    transform: translateZ(20px);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.click-btn-3d:hover .btn-shine {
+    left: 150%;
+}
+
+/* 3D MESAJ STİLİ */
+.final-message-3d {
+    font-size: 36px;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    padding: 40px 30px;
+    background: linear-gradient(145deg, #4ecdc4, #44a08d);
+    border-radius: 20px;
+    transform-style: preserve-3d;
+    animation: messageAppear 1s ease-out forwards;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.3),
+        inset 0 -5px 15px rgba(0,0,0,0.2),
+        inset 0 5px 15px rgba(255,255,255,0.2);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.final-message-3d::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+.message-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: float 3s infinite ease-in-out;
+}
+
+/* ANİMASYONLAR */
+@keyframes messageAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) rotateX(-90deg) scale(0.5);
+    }
+    50% {
+        transform: translateY(-20px) rotateX(10deg) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.3),
+                     0 0 20px rgba(255,255,255,0.5);
+    }
+    to {
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.3),
+                     0 0 30px rgba(255,255,255,0.8),
+                     0 0 40px rgba(255,255,255,0.6);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: rotate(45deg) translateX(-100%);
+    }
+    100% {
+        transform: rotate(45deg) translateX(100%);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 3D KONTEYNIR */
+.message-container {
+    transform-style: preserve-3d;
+    perspective: 500px;
+}
+
+/* Telefon için responsive tasarım */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .click-btn-3d {
+        padding: 30px 70px;
+        font-size: 32px;
+    }
+    
+    .final-message-3d {
+        font-size: 42px;
+        padding: 50px 20px;
+    }
+}
+
+@media (max-width: 350px) {
+    .click-btn-3d {
+        padding: 25px 50px;
+        font-size: 28px;
+    }
+    
+    .final-message-3d {
+        font-size: 36px;
+        padding: 40px 15px;
+    }
+}
